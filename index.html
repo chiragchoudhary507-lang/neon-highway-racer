@@ -43,9 +43,8 @@
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
-const canvas = document.querySelector('#game');
-const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+const renderer = new THREE.WebGLRenderer({canvas, antialias:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.0));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.72;
@@ -81,7 +80,7 @@ const road = new THREE.Mesh(roadGeo,roadMat); road.position.set(0,-.03,300); sce
 
 // Procedural asphalt colour, normal and roughness maps. Canvas generation keeps the file self-contained.
 function makeRoadMaps() {
-  const w=512,h=512, c=document.createElement('canvas'); c.width=w;c.height=h;
+  const w=256,h=256, c=document.createElement('canvas'); c.width=w;c.height=h;
   const ctx=c.getContext('2d'); ctx.fillStyle='#30343a';ctx.fillRect(0,0,w,h);
   let seed=17; const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   for(let i=0;i<18000;i++){const v=rand();ctx.fillStyle=v>.5?'rgba(5,7,9,.20)':'rgba(180,185,190,.07)';ctx.fillRect(rand()*w,rand()*h,1+rand()*2,1+rand()*2);}
